@@ -1,0 +1,189 @@
+@model IEnumerable<HospitalManagement.Models.Patient>
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1>Patients</h1>
+
+<p>
+    <a asp-action="Create">Add Patient</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Name" asp-route-sortOrder="@(ViewBag.SortBy == "Name" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Name" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Name)
+                    @if (ViewBag.SortBy == "Name" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Name" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Age" asp-route-sortOrder="@(ViewBag.SortBy == "Age" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Age" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    Age
+                    @if (ViewBag.SortBy == "Age" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Age" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="DateOfBirth" asp-route-sortOrder="@(ViewBag.SortBy == "DateOfBirth" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "DateOfBirth" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.DateOfBirth)
+                    @if (ViewBag.SortBy == "DateOfBirth" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "DateOfBirth" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Gender" asp-route-sortOrder="@(ViewBag.SortBy == "Gender" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Gender" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Gender)
+                    @if (ViewBag.SortBy == "Gender" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Gender" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Email" asp-route-sortOrder="@(ViewBag.SortBy == "Email" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Email" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Email)
+                    @if (ViewBag.SortBy == "Email" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Email" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Phone" asp-route-sortOrder="@(ViewBag.SortBy == "Phone" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Phone" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Phone)
+                    @if (ViewBag.SortBy == "Phone" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Phone" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Diagnosis" asp-route-sortOrder="@(ViewBag.SortBy == "Diagnosis" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Diagnosis" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Diagnosis)
+                    @if (ViewBag.SortBy == "Diagnosis" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Diagnosis" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="IsActive" asp-route-sortOrder="@(ViewBag.SortBy == "IsActive" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "IsActive" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.IsActive)
+                    @if (ViewBag.SortBy == "IsActive" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "IsActive" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @((DateTime.Now.Year - item.DateOfBirth.Year) - (DateTime.Now.Month < item.DateOfBirth.Month || (DateTime.Now.Month == item.DateOfBirth.Month && DateTime.Now.Day < item.DateOfBirth.Day) ? 1 : 0))
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateOfBirth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @(item.PhoneExtension != null ? $"{item.PhoneExtension} - {item.Phone}" : item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Diagnosis)
+            </td>
+            <td>
+                <span class="is-active-checkbox @(item.IsActive ? "active" : "")" title="@(item.IsActive ? "Active" : "Inactive")"></span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

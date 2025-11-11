@@ -1,0 +1,225 @@
+/* Dark mode variables */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #212529;
+  --navbar-bg: #ffffff;
+  --navbar-text: #000000;
+  --table-bg: #ffffff;
+  --table-border: #dee2e6;
+  --footer-bg: #f8f9fa;
+  --footer-text: #6c757d;
+  --btn-primary: #0d6efd;
+  --btn-secondary: #6c757d;
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --sort-arrows: #6c757d;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --navbar-bg: #1e1e1e;
+  --navbar-text: #ffffff;
+  --table-bg: #1e1e1e;
+  --table-border: #333333;
+  --footer-bg: #1e1e1e;
+  --footer-text: #cccccc;
+  --btn-primary: #0d6efd;
+  --btn-secondary: #6c757d;
+  --input-bg: #2a2a2a;
+  --input-border: #555555;
+  --sort-arrows: #cccccc;
+}
+
+html {
+  font-size: 14px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem var(--bg-color), 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Navbar styles */
+.navbar {
+  background-color: var(--navbar-bg) !important;
+}
+
+.navbar-brand, .nav-link {
+  color: var(--navbar-text) !important;
+}
+
+.navbar-brand:hover, .nav-link:hover {
+  color: var(--navbar-text) !important;
+}
+
+.dropdown-menu {
+  background-color: var(--navbar-bg);
+  border-color: var(--table-border);
+  min-width: auto;
+  width: fit-content;
+}
+
+.dropdown-item {
+  color: var(--navbar-text);
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+}
+
+.dropdown-item:hover {
+  background-color: var(--table-border);
+  color: var(--navbar-text);
+}
+
+/* Table styles */
+.table {
+  background-color: var(--table-bg);
+  color: var(--text-color);
+}
+
+.table th, .table td {
+  border-color: var(--table-border);
+  background-color: var(--table-bg);
+  color: var(--text-color);
+}
+
+.table thead th {
+  background-color: var(--table-bg);
+  color: var(--text-color);
+}
+
+/* Footer styles */
+.footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  border-top-color: var(--table-border);
+}
+
+/* Form styles */
+.form-control {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border-color: var(--input-border);
+}
+
+.form-control:focus {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border-color: var(--btn-primary);
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--btn-primary);
+  border-color: var(--btn-primary);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary);
+  border-color: var(--btn-secondary);
+}
+
+/* Sortable header styles */
+.sortable-header a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  width: 100%;
+}
+
+.sortable-header a:hover {
+  color: inherit;
+}
+
+.sort-arrows {
+  margin-left: 5px;
+  color: var(--sort-arrows);
+  font-size: 0.8em;
+}
+
+.sort-arrows.asc {
+  color: var(--text-color);
+}
+
+.sort-arrows.desc {
+  color: var(--text-color);
+}
+
+/* IsActive checkbox styling */
+.is-active-checkbox {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background-color: #f8f9fa;
+  position: relative;
+  cursor: default;
+}
+
+.is-active-checkbox.active {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.is-active-checkbox.active::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+[data-theme="dark"] .is-active-checkbox {
+  border-color: #555;
+  background-color: #2a2a2a;
+}
+
+[data-theme="dark"] .is-active-checkbox.active {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+/* Dark mode toggle */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--navbar-text);
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.theme-toggle:hover {
+  color: var(--btn-primary);
+}

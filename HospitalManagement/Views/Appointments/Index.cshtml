@@ -1,0 +1,129 @@
+@model IEnumerable<HospitalManagement.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<h1>Appointments</h1>
+
+<p>
+    <a asp-action="Create">Add Appointment</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Patient" asp-route-sortOrder="@(ViewBag.SortBy == "Patient" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Patient" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Patient)
+                    @if (ViewBag.SortBy == "Patient" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Patient" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Doctor" asp-route-sortOrder="@(ViewBag.SortBy == "Doctor" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Doctor" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Doctor)
+                    @if (ViewBag.SortBy == "Doctor" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Doctor" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="AppointmentDate" asp-route-sortOrder="@(ViewBag.SortBy == "AppointmentDate" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "AppointmentDate" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    Appointment Date
+                    @if (ViewBag.SortBy == "AppointmentDate" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "AppointmentDate" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Status" asp-route-sortOrder="@(ViewBag.SortBy == "Status" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Status" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Status)
+                    @if (ViewBag.SortBy == "Status" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Status" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th class="sortable-header">
+                <a asp-action="Index" asp-route-sortBy="Notes" asp-route-sortOrder="@(ViewBag.SortBy == "Notes" && ViewBag.SortOrder == "asc" ? "desc" : ViewBag.SortBy == "Notes" && ViewBag.SortOrder == "desc" ? "reset" : "asc")">
+                    @Html.DisplayNameFor(model => model.Notes)
+                    @if (ViewBag.SortBy == "Notes" && ViewBag.SortOrder == "asc")
+                    {
+                        <i class="fas fa-sort-up sort-arrows"></i>
+                    }
+                    else if (ViewBag.SortBy == "Notes" && ViewBag.SortOrder == "desc")
+                    {
+                        <i class="fas fa-sort-down sort-arrows"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-sort sort-arrows"></i>
+                    }
+                </a>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Patient.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Doctor.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppointmentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

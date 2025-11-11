@@ -1,0 +1,15 @@
+﻿﻿@{
+    ViewData["Title"] = "Hospital Management System";
+}
+
+<div class="text-center">
+    <h1 class="display-4" style="font-size: 4rem; font-weight: bold; margin-bottom: 1rem;">Hospital <span style="margin-left: 0.5rem;"></span>Management</h1>
+    <p class="lead" style="font-size: 1.25rem; margin-bottom: 2rem;">Manage patients, doctors, and appointments efficiently.</p>
+    <hr class="my-4">
+    <p style="font-size: 1.1rem; margin-bottom: 2rem;">Use the navigation menu to access different sections.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a class="btn btn-primary btn-lg" href="@Url.Action("Index", "Patients")" role="button">View Patients</a>
+        <a class="btn btn-secondary btn-lg" href="@Url.Action("Index", "Doctors")" role="button">View Doctors</a>
+        <a class="btn btn-success btn-lg" href="@Url.Action("Index", "Appointments")" role="button">View Appointments</a>
+    </div>
+</div>

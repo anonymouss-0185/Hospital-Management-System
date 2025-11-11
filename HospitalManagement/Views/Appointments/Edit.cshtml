@@ -1,0 +1,75 @@
+@model HospitalManagement.Models.Appointment
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Appointment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="PatientId" class="control-label">@Html.DisplayNameFor(model => model.PatientId)</label>
+                <select asp-for="PatientId" class="form-control">
+                    <option value="">Select Patient</option>
+                    @foreach (var item in ViewBag.PatientId)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+                <span asp-validation-for="PatientId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DoctorId" class="control-label">@Html.DisplayNameFor(model => model.DoctorId)</label>
+                <select asp-for="DoctorId" class="form-control">
+                    <option value="">Select Doctor</option>
+                    @foreach (var item in ViewBag.DoctorId)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+                <span asp-validation-for="DoctorId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AppointmentDate" class="control-label">@Html.DisplayNameFor(model => model.AppointmentDate)</label>
+                <input asp-for="AppointmentDate" class="form-control" type="datetime-local" step="900" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label asp-for="Status" class="control-label">@Html.DisplayNameFor(model => model.Status)</label>
+        <select asp-for="Status" class="form-control">
+            <option value="">Select Status</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label">@Html.DisplayNameFor(model => model.Notes)</label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
